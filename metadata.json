@@ -1,0 +1,6 @@
+{
+  "name": "Noor Salman Trading",
+  "description": "Corporate website for Noor Salman Trading — connecting quality products with global markets through trusted trading solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
