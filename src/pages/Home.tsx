@@ -1,8 +1,8 @@
 import { ArrowRight, Globe, Handshake, ShieldCheck, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatedButton } from '../components/Buttons/AnimatedButton';
 import { CTASection } from '../components/CTA/CTASection';
+import { AboutHero } from '../components/Hero/AboutHero';
 import { HeroSlider } from '../components/Hero/HeroSlider';
 import {
   MotionBlock,
@@ -50,68 +50,11 @@ export default function Home() {
       <SEO meta={ROUTE_SEO_META['/']} />
 
       <div ref={scrollScopeRef}>
-        {/* SECTION 01 – HERO SLIDER / VIDEO BACKGROUND */}
-        <HeroSlider />
+        {/* SECTION 01 – ABOUT COMPANY HERO */}
+        <AboutHero />
 
-        {/* SECTION 02 – COMPANY INTRODUCTION */}
-        <MotionSection className="bg-white py-16 sm:py-22 lg:py-28">
-          <div className="corporate-container">
-            <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-16">
-              <MotionBlock variant="image" className="lg:col-span-6">
-                <div className="flex h-full flex-col justify-between rounded-md border border-[#E5E7EB] bg-[#F5F7FA] p-6 sm:p-8">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
-                    <div className="absolute inset-4 flex items-center justify-center">
-                      <OptimizedImage
-                        src={COMPANY_INFO.introShowcaseImages[0].src}
-                        alt={COMPANY_INFO.introShowcaseImages[0].alt}
-                        sizes="(max-width: 1024px) 100vw, 520px"
-                        loading="lazy"
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between gap-4 border-t border-[#E5E7EB] pt-4">
-                    <div>
-                      <p className="text-[11px] font-bold tracking-[0.14em] text-[#14337A] uppercase">
-                        {COMPANY_INFO.introShowcaseImages[0].division}
-                      </p>
-                      <p className="mt-0.5 text-sm font-bold text-black">
-                        {COMPANY_INFO.introShowcaseImages[0].label}
-                      </p>
-                    </div>
-                    <Link
-                      to={COMPANY_INFO.introShowcaseImages[0].to}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D93325] whitespace-nowrap shrink-0 transition-colors hover:text-[#14337A]"
-                    >
-                      <span>View Division</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </MotionBlock>
-
-              <MotionBlock variant="right" className="flex flex-col justify-center lg:col-span-6">
-                <SectionHeading
-                  kicker={COMPANY_INFO.intro.kicker}
-                  title={COMPANY_INFO.intro.headline}
-                />
-
-                <div className="mt-6 space-y-4 text-base leading-relaxed text-[#555555]">
-                  {COMPANY_INFO.intro.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-
-                <div className="mt-8">
-                  <AnimatedButton to="/about" variant="navy">
-                    <span>About Our Company</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </AnimatedButton>
-                </div>
-              </MotionBlock>
-            </div>
-          </div>
-        </MotionSection>
+        {/* SECTION 02 – FEATURED PRODUCT DIVISIONS SLIDER */}
+        <HeroSlider headingAs="h2" />
 
         {/* SECTION 03 – BUSINESS HIGHLIGHTS */}
         <MotionSection className="border-y border-[#E5E7EB] bg-[#F5F7FA] py-16 sm:py-20 lg:py-24">

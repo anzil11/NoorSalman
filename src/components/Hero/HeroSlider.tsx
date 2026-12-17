@@ -9,7 +9,12 @@ import { OptimizedImage } from '../Media/OptimizedImage';
 
 const SLIDE_DURATION_MS = 4500;
 
-export function HeroSlider() {
+interface HeroSliderProps {
+  headingAs?: 'h1' | 'h2';
+}
+
+export function HeroSlider({ headingAs = 'h2' }: HeroSliderProps) {
+  const HeadingTag = headingAs;
   const slides = COMPANY_INFO.heroSlides;
   const hasVideo = Boolean(COMPANY_INFO.heroVideoUrl);
 
@@ -107,7 +112,15 @@ export function HeroSlider() {
                   </span>
                 </div>
 
-                <h1 className="heading-hero text-white">{currentSlide.headline}</h1>
+                <HeadingTag
+                  className={
+                    headingAs === 'h1'
+                      ? 'heading-hero text-white'
+                      : 'heading-section text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]'
+                  }
+                >
+                  {currentSlide.headline}
+                </HeadingTag>
 
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
                   {currentSlide.description}
@@ -116,7 +129,7 @@ export function HeroSlider() {
             </AnimatePresence>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <AnimatedButton to="/products" variant="primary">
+              <AnimatedButton to={currentSlide.categoryUrl ?? '/products'} variant="primary">
                 <span>Explore Our Products</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </AnimatedButton>
@@ -127,6 +140,46 @@ export function HeroSlider() {
                 Contact Us
               </Link>
             </div>
+
+            {/* Companion Division Highlights */}
+            {currentSlide.companions && currentSlide.companions.length > 0 && (
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={`${currentSlide.id}-companions`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25, ease: CORPORATE_EASE }}
+                  className="mt-8 grid max-w-xl grid-cols-1 gap-3 border-t border-white/15 pt-6 sm:grid-cols-2"
+                >
+                  {currentSlide.companions.map((companion) => (
+                    <Link
+                      key={companion.label}
+                      to={currentSlide.categoryUrl ?? '/products'}
+                      className="group flex items-center gap-3 rounded-lg border border-white/15 bg-white/[0.06] p-2.5 transition-colors duration-150 hover:border-white/35 hover:bg-white/[0.11]"
+                    >
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-white/95 p-1.5">
+                        <OptimizedImage
+                          src={companion.image}
+                          alt={companion.alt}
+                          sizes="48px"
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-bold tracking-[0.12em] text-white/65 uppercase">
+                          In This Line
+                        </p>
+                        <p className="truncate text-xs font-semibold text-white group-hover:text-white">
+                          {companion.label}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+            )}
           </div>
 
           {/* Right Borderless Transparent Product Cutout Stage */}
@@ -153,7 +206,7 @@ export function HeroSlider() {
                     alt={currentSlide.imageAlt}
                     sizes="(max-width: 1024px) 100vw, 540px"
                     loading="eager"
-                    fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
+                    fetchPriority="auto"
                     className="h-full w-full object-contain drop-shadow-[0_22px_36px_rgba(4,12,34,0.45)]"
                   />
                 </div>
